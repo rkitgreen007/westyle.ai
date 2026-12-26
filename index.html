@@ -1,0 +1,929 @@
+```html
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>westyle.ai — Assistente AI Vocale &amp; WhatsApp per Hair Artist, Makeup Artist e Saloni</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            abyss: '#020617',
+            midnight: '#040B1A',
+            slatecard: '#0A1428',
+            blueborder: '#1E293B',
+            blueborderbright: '#1E3A5F',
+            ice: '#F8FAFC',
+            mutedblue: '#94A3B8',
+            cobalt: '#2563EB',
+            electric: '#3B82F6',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Deep midnight blue-black base */
+    body {
+      background-color: #020617;
+      color: #F8FAFC;
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle radial electric blue ambient glow */
+    .hero-glow {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 15%, rgba(59, 130, 246, 0.12), transparent 42%);
+    }
+
+    .blue-glow-shadow {
+      box-shadow: 0 0 28px rgba(37, 99, 235, 0.28);
+    }
+
+    /* Custom subtle scrollbar for simulator */
+    .sim-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .sim-scroll::-webkit-scrollbar-track {
+      background: #040B1A;
+    }
+    .sim-scroll::-webkit-scrollbar-thumb {
+      background: #1E3A5F;
+      border-radius: 9999px;
+    }
+    .sim-scroll::-webkit-scrollbar-thumb:hover {
+      background: #3B82F6;
+    }
+
+    /* Native modal backdrop */
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(5px);
+    }
+  </style>
+</head>
+<body class="bg-abyss text-ice antialiased selection:bg-electric selection:text-white">
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 border-b border-blueborder bg-abyss/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#" class="flex items-center gap-2.5 text-ice">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-electric to-cobalt text-xs font-extrabold tracking-tight text-white blue-glow-shadow">
+          ws
+        </span>
+        <span class="text-lg font-extrabold tracking-[-0.03em]">westyle<span class="text-electric">.ai</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-xs font-semibold uppercase tracking-[0.12em] text-mutedblue md:flex">
+        <a href="#funzionalita" class="transition-colors hover:text-ice">Funzionalità</a>
+        <a href="#come-funziona" class="transition-colors hover:text-ice">Come funziona</a>
+        <a href="#settori" class="transition-colors hover:text-ice">Settori</a>
+        <a href="#prezzi" class="transition-colors hover:text-ice">Prezzi</a>
+        <a href="#faq" class="transition-colors hover:text-ice">FAQ</a>
+      </nav>
+
+      <button
+        type="button"
+        onclick="openDemoModal()"
+        class="rounded-lg bg-cobalt px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white transition-all hover:bg-electric blue-glow-shadow"
+      >
+        Prenota una Demo
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION + 3. INTERACTIVE AI RECEPTIONIST SIMULATOR -->
+  <section id="come-funziona" class="hero-glow border-b border-blueborder bg-midnight">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+
+        <!-- Left Column: Hero Copy & Live Stats Strip -->
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-blueborderbright bg-slatecard px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-electric">
+            <span class="h-1.5 w-1.5 rounded-full bg-electric animate-pulse"></span>
+            <span>Receptionist AI · Voce, WhatsApp &amp; Agenda</span>
+          </div>
+
+          <h1 class="mt-6 text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-ice sm:text-5xl lg:text-[3.35rem]">
+            L&apos;assistente AI vocale e WhatsApp che trasforma ogni richiesta in prenotazione
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-mutedblue sm:text-lg">
+            Creato per <span class="text-ice font-medium">hair artist</span>,
+            <span class="text-ice font-medium">makeup artist</span>,
+            <span class="text-ice font-medium">saloni</span> e
+            <span class="text-ice font-medium">beauty studio</span>: mentre sei impegnato su balayage, acconciature o trucco,
+            westyle.ai risponde a chiamate e chat, verifica i tempi di lavorazione, conferma su WhatsApp e passa allo staff i casi complessi.
+          </p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onclick="openDemoModal()"
+              class="rounded-lg bg-cobalt px-6 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-all hover:bg-electric blue-glow-shadow"
+            >
+              Prenota una Demo
+            </button>
+            <button
+              type="button"
+              onclick="focusSimulatorInput()"
+              class="rounded-lg border border-blueborderbright bg-slatecard px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-ice transition-colors hover:border-electric hover:bg-midnight"
+            >
+              Prova il Simulatore
+            </button>
+          </div>
+
+          <!-- Interactive Live Stats Strip -->
+          <div class="mt-10 grid grid-cols-3 divide-x divide-blueborder overflow-hidden rounded-xl border border-blueborderbright bg-slatecard">
+            <div class="p-4 sm:p-5">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-mutedblue">Chiamate perse</p>
+              <p class="mt-2 text-2xl font-extrabold tracking-tight text-ice sm:text-3xl">0</p>
+              <p class="mt-1 text-[11px] text-electric">Risposta immediata</p>
+            </div>
+            <div class="p-4 sm:p-5">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-mutedblue">Copertura</p>
+              <p class="mt-2 text-2xl font-extrabold tracking-tight text-ice sm:text-3xl">24/7</p>
+              <p class="mt-1 text-[11px] text-mutedblue">Voce + WhatsApp</p>
+            </div>
+            <div class="p-4 sm:p-5">
+              <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-mutedblue">Prenotazioni</p>
+              <p class="mt-2 text-2xl font-extrabold tracking-tight text-ice sm:text-3xl">+36%</p>
+              <p class="mt-1 text-[11px] text-electric">In agenda live</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive AI Receptionist Simulator -->
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-2xl border border-blueborderbright bg-slatecard shadow-2xl">
+            <!-- Simulator Top Bar + Channel Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-blueborder bg-abyss/80 px-5 py-3.5">
+              <div class="flex items-center gap-3">
+                <div class="flex h-8 w-8 items-center justify-center rounded-lg border border-blueborderbright bg-slatecard text-xs font-bold text-electric">
+                  AI
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-[0.12em] text-ice">Simulatore westyle.ai</p>
+                  <p id="sim-channel-subtitle" class="text-[11px] text-mutedblue">Modalità: Chat WhatsApp live</p>
+                </div>
+              </div>
+
+              <!-- Chat / Voice Transcript Toggle -->
+              <div class="inline-flex rounded-lg border border-blueborder bg-midnight p-0.5 text-[11px] font-semibold">
+                <button
+                  type="button"
+                  id="mode-chat-btn"
+                  onclick="setSimulatorMode('chat')"
+                  class="rounded-md bg-cobalt px-3 py-1 text-white transition-colors"
+                >
+                  Chat
+                </button>
+                <button
+                  type="button"
+                  id="mode-voice-btn"
+                  onclick="setSimulatorMode('voice')"
+                  class="rounded-md px-3 py-1 text-mutedblue transition-colors hover:text-ice"
+                >
+                  Voce (Trascrizione)
+                </button>
+              </div>
+            </div>
+
+            <!-- Scenario Preset Buttons -->
+            <div class="border-b border-blueborder bg-midnight/90 px-4 py-3">
+              <p class="mb-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-mutedblue">
+                Testa uno scenario reale di hair &amp; makeup
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onclick="runSalonScenario('balayage')"
+                  class="rounded-lg border border-blueborderbright bg-slatecard px-3 py-1.5 text-left text-[11px] font-medium text-ice transition-colors hover:border-electric hover:bg-cobalt hover:text-white"
+                >
+                  Balayage + piega prossima settimana
+                </button>
+                <button
+                  type="button"
+                  onclick="runSalonScenario('sposa')"
+                  class="rounded-lg border border-blueborderbright bg-slatecard px-3 py-1.5 text-left text-[11px] font-medium text-ice transition-colors hover:border-electric hover:bg-cobalt hover:text-white"
+                >
+                  Prova trucco &amp; acconciatura sposa
+                </button>
+                <button
+                  type="button"
+                  onclick="runSalonScenario('patchtest')"
+                  class="rounded-lg border border-blueborderbright bg-slatecard px-3 py-1.5 text-left text-[11px] font-medium text-ice transition-colors hover:border-electric hover:bg-cobalt hover:text-white"
+                >
+                  Listino colore e patch test
+                </button>
+              </div>
+            </div>
+
+            <!-- Transcript / Messages Stream -->
+            <div id="sim-messages" class="sim-scroll flex h-80 flex-col gap-3 overflow-y-auto p-4 sm:p-5">
+              <div class="max-w-[92%] rounded-xl border border-blueborderbright bg-midnight px-4 py-3 text-sm leading-relaxed text-ice">
+                <div class="mb-1.5 flex flex-wrap items-center gap-1.5">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-electric">westyle.ai</span>
+                  <span class="rounded border border-blueborder bg-abyss px-1.5 py-0.5 font-mono text-[10px] text-mutedblue">controllo_calendario</span>
+                  <span class="rounded border border-blueborder bg-abyss px-1.5 py-0.5 font-mono text-[10px] text-mutedblue">calcolo_durata_servizio</span>
+                </div>
+                <p>
+                  Ciao! Sono la receptionist AI di westyle.ai. Seleziona uno scenario qui sopra o scrivi una richiesta per vedere come verifico l&apos;agenda, calcolo la durata del servizio e invio conferme WhatsApp o escalation allo staff.
+                </p>
+              </div>
+            </div>
+
+            <!-- Simulator Input -->
+            <form id="sim-form" class="flex border-t border-blueborder bg-abyss/80">
+              <input
+                id="sim-input"
+                type="text"
+                placeholder="Es. Vorrei balayage e taglio giovedì, oppure spostare trucco sposa..."
+                class="w-full bg-transparent px-4 py-3.5 text-sm text-ice placeholder-slate-500 focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="shrink-0 bg-cobalt px-5 py-3.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-electric"
+              >
+                Invia
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THREE-COLUMN CAPABILITY CARDS -->
+  <section id="funzionalita" class="border-b border-blueborder bg-abyss">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-electric">Funzionalità Principali</p>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ice sm:text-4xl">
+          Progettato per chi crea look, non per rincorrere il telefono
+        </h2>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        <!-- Card 1 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-blueborder bg-slatecard p-6 transition-colors hover:border-electric">
+          <div>
+            <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-blueborderbright bg-midnight text-electric">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold tracking-tight text-ice">Telefono AI 24/7</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-mutedblue">
+              Risponde con voce naturale in italiano senza menu numerici. Interpreta richieste come «balayage, tonalizzante e piega venerdì», calcola i tempi tecnici e blocca l&apos;orario corretto.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-blueborder pt-4 font-mono text-[11px] text-electric">
+            controllo_calendario · calcolo_durata_servizio
+          </p>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-blueborder bg-slatecard p-6 transition-colors hover:border-electric">
+          <div>
+            <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-blueborderbright bg-midnight text-electric">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold tracking-tight text-ice">WhatsApp &amp; Conferme</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-mutedblue">
+              Invia listini verificati, istruzioni sul patch test e preparazione pelle/capelli, conferma appuntamenti su WhatsApp e gestisce cambi orario o cancellazioni secondo le tue regole.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-blueborder pt-4 font-mono text-[11px] text-electric">
+            invio_conferma_whatsapp · regole_prep
+          </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="flex flex-col justify-between rounded-2xl border border-blueborder bg-slatecard p-6 transition-colors hover:border-electric">
+          <div>
+            <div class="mb-5 flex h-11 w-11 items-center justify-center rounded-xl border border-blueborderbright bg-midnight text-electric">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold tracking-tight text-ice">Agenda &amp; Passaggio a Staff</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-mutedblue">
+              Sincronizzata con Google Calendar e gestionali del salone. Per correzioni colore importanti, prove sposa o shooting raccoglie note e foto prima di passare il thread all&apos;artista.
+            </p>
+          </div>
+          <p class="mt-6 border-t border-blueborder pt-4 font-mono text-[11px] text-electric">
+            passaggio_a_staff · sync_realtime
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE SECTORS TABS -->
+  <section id="settori" class="border-b border-blueborder bg-midnight">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-electric">Settori Hair &amp; Makeup</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ice sm:text-4xl">
+            Flussi operativi su misura per il tuo studio
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist" id="sector-tabs">
+          <button
+            type="button"
+            data-sector="parrucchieri"
+            class="sector-tab rounded-lg bg-cobalt px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white transition-all blue-glow-shadow"
+          >
+            Parrucchieri
+          </button>
+          <button
+            type="button"
+            data-sector="makeup"
+            class="sector-tab rounded-lg border border-blueborder bg-slatecard px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-mutedblue transition-colors hover:border-electric hover:text-ice"
+          >
+            Makeup Artist
+          </button>
+          <button
+            type="button"
+            data-sector="bridal"
+            class="sector-tab rounded-lg border border-blueborder bg-slatecard px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-mutedblue transition-colors hover:border-electric hover:text-ice"
+          >
+            Bridal &amp; Eventi
+          </button>
+          <button
+            type="button"
+            data-sector="barbershop"
+            class="sector-tab rounded-lg border border-blueborder bg-slatecard px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-mutedblue transition-colors hover:border-electric hover:text-ice"
+          >
+            Barber Shop
+          </button>
+        </div>
+      </div>
+
+      <div id="sector-panel" class="mt-8 overflow-hidden rounded-2xl border border-blueborderbright bg-slatecard"></div>
+    </div>
+  </section>
+
+  <!-- 6. PRICING TIERS (MONTHLY / ANNUAL TOGGLE) -->
+  <section id="prezzi" class="border-b border-blueborder bg-abyss">
+    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-electric">Prezzi Trasparenti</p>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ice sm:text-4xl">
+            Piani pensati per studi e saloni
+          </h2>
+        </div>
+
+        <!-- Monthly / Annual Toggle -->
+        <div class="inline-flex items-center gap-3 rounded-xl border border-blueborderbright bg-slatecard p-1.5">
+          <button
+            type="button"
+            id="bill-monthly-btn"
+            onclick="setBilling('monthly')"
+            class="rounded-lg bg-cobalt px-3.5 py-1.5 text-xs font-bold text-white transition-colors"
+          >
+            Mensile
+          </button>
+          <button
+            type="button"
+            id="bill-annual-btn"
+            onclick="setBilling('annual')"
+            class="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-mutedblue transition-colors hover:text-ice"
+          >
+            Annuale <span class="ml-1 text-[10px] text-electric">-20%</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        <!-- Essenziale -->
+        <div class="flex flex-col justify-between rounded-2xl border border-blueborder bg-slatecard p-7">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-mutedblue">Essenziale</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span id="price-essenziale" class="text-4xl font-extrabold text-ice">€79</span>
+              <span class="text-sm text-mutedblue">/ mese</span>
+            </div>
+            <p class="mt-3 text-sm text-mutedblue">Ideale per makeup artist freelance, hair stylist e studi singoli.</p>
+            <ul class="mt-6 space-y-3 text-sm text-ice">
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Assistente WhatsApp 24/7</li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Sincronizzazione Google Calendar</li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Listino servizi e regole patch test</li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Passaggio manuale allo staff</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openDemoModal()"
+            class="mt-8 w-full rounded-lg border border-blueborderbright bg-midnight py-3 text-xs font-bold uppercase tracking-[0.12em] text-ice transition-colors hover:border-electric hover:bg-cobalt"
+          >
+            Inizia con Essenziale
+          </button>
+        </div>
+
+        <!-- Studio (Highlighted) -->
+        <div class="relative flex flex-col justify-between rounded-2xl border border-electric bg-slatecard p-7 blue-glow-shadow">
+          <span class="absolute -top-3 right-6 rounded-full bg-cobalt px-3 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
+            Più Scelto
+          </span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-electric">Studio</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span id="price-studio" class="text-4xl font-extrabold text-ice">€149</span>
+              <span class="text-sm text-mutedblue">/ mese</span>
+            </div>
+            <p class="mt-3 text-sm text-mutedblue">Per saloni di parrucchiere, beauty studio e team fino a 8 operatori.</p>
+            <ul class="mt-6 space-y-3 text-sm text-ice">
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> <strong>Telefono AI vocale + WhatsApp</strong></li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Calcolo durata servizi combinati</li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Conferme e promemoria anti no-show</li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Handoff intelligente bridal &amp; colore</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openDemoModal()"
+            class="mt-8 w-full rounded-lg bg-cobalt py-3 text-xs font-bold uppercase tracking-[0.12em] text-white transition-all hover:bg-electric"
+          >
+            Prenota Demo Studio
+          </button>
+        </div>
+
+        <!-- Multi-Sede -->
+        <div class="flex flex-col justify-between rounded-2xl border border-blueborder bg-slatecard p-7">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-mutedblue">Multi-Sede</p>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span id="price-multisede" class="text-4xl font-extrabold text-ice">€289</span>
+              <span class="text-sm text-mutedblue">/ mese</span>
+            </div>
+            <p class="mt-3 text-sm text-mutedblue">Per gruppi hair &amp; beauty, accademie e saloni con più sedi.</p>
+            <ul class="mt-6 space-y-3 text-sm text-ice">
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Tutto il piano Studio illimitato</li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Routing multi-sede e multi-agenda</li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Report chiamate e prenotazioni per sede</li>
+              <li class="flex items-center gap-2"><span class="text-electric">✓</span> Account manager dedicato</li>
+            </ul>
+          </div>
+          <button
+            type="button"
+            onclick="openDemoModal()"
+            class="mt-8 w-full rounded-lg border border-blueborderbright bg-midnight py-3 text-xs font-bold uppercase tracking-[0.12em] text-ice transition-colors hover:border-electric hover:bg-cobalt"
+          >
+            Contatta il Team
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ ACCORDION -->
+  <section id="faq" class="border-b border-blueborder bg-midnight">
+    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+      <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-electric">Domande Frequenti</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-[-0.03em] text-ice sm:text-4xl">
+        Tutto quello che devi sapere su westyle.ai
+      </h2>
+      <div id="faq-container" class="mt-8 divide-y divide-blueborder overflow-hidden rounded-2xl border border-blueborderbright bg-slatecard"></div>
+    </div>
+  </section>
+
+  <!-- 8. BLUE-BLACK FOOTER -->
+  <footer class="bg-abyss text-ice">
+    <div class="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-4 py-10 sm:px-6 md:flex-row md:items-center lg:px-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-electric to-cobalt text-[11px] font-extrabold text-white">
+            ws
+          </span>
+          <span class="text-base font-extrabold tracking-[-0.03em]">westyle<span class="text-electric">.ai</span></span>
+        </div>
+        <p class="mt-2 text-xs text-mutedblue">
+          Assistente AI vocale e WhatsApp per hair artist, makeup artist, saloni e barber shop in Italia.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs text-mutedblue">
+        <a href="#funzionalita" class="transition-colors hover:text-ice">Funzionalità</a>
+        <a href="#come-funziona" class="transition-colors hover:text-ice">Come funziona</a>
+        <a href="#settori" class="transition-colors hover:text-ice">Settori</a>
+        <a href="#prezzi" class="transition-colors hover:text-ice">Prezzi</a>
+        <a href="#faq" class="transition-colors hover:text-ice">FAQ</a>
+        <button
+          type="button"
+          onclick="openDemoModal()"
+          class="rounded-lg bg-cobalt px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.1em] text-white transition-colors hover:bg-electric"
+        >
+          Prenota Demo
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE <dialog> BOOKING MODAL -->
+  <dialog id="demo-dialog" class="w-full max-w-md rounded-2xl border border-blueborderbright bg-slatecard p-0 text-ice shadow-2xl">
+    <div class="flex items-center justify-between border-b border-blueborder bg-abyss px-5 py-4">
+      <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-ice">Prenota una Demo · westyle.ai</h3>
+      <button
+        type="button"
+        onclick="closeDemoModal()"
+        class="rounded-md border border-blueborder px-2.5 py-1 text-[11px] font-medium text-mutedblue transition-colors hover:border-electric hover:text-ice"
+      >
+        Chiudi
+      </button>
+    </div>
+
+    <form id="demo-form" class="space-y-4 p-6" novalidate>
+      <div>
+        <label for="demo-salon" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-mutedblue">Nome del Salone o Studio</label>
+        <input
+          id="demo-salon"
+          type="text"
+          required
+          placeholder="Es. Studio Hair &amp; Makeup Brera"
+          class="mt-1.5 w-full rounded-lg border border-blueborder bg-midnight px-3.5 py-2.5 text-sm text-ice placeholder-slate-500 focus:border-electric focus:outline-none"
+        />
+      </div>
+      <div>
+        <label for="demo-email" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-mutedblue">Email o Numero WhatsApp</label>
+        <input
+          id="demo-email"
+          type="email"
+          required
+          placeholder="info@westyle-studio.it"
+          class="mt-1.5 w-full rounded-lg border border-blueborder bg-midnight px-3.5 py-2.5 text-sm text-ice placeholder-slate-500 focus:border-electric focus:outline-none"
+        />
+      </div>
+      <div>
+        <label for="demo-type" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-mutedblue">Tipologia di attività</label>
+        <select
+          id="demo-type"
+          class="mt-1.5 w-full rounded-lg border border-blueborder bg-midnight px-3.5 py-2.5 text-sm text-ice focus:border-electric focus:outline-none"
+        >
+          <option>Parrucchieri</option>
+          <option>Makeup Artist</option>
+          <option>Bridal &amp; Eventi</option>
+          <option>Barber Shop</option>
+        </select>
+      </div>
+
+      <p id="demo-error" class="hidden rounded-lg border border-red-500/40 bg-red-950/30 p-3 text-xs text-red-200"></p>
+      <p id="demo-success" class="hidden rounded-lg border border-electric/50 bg-midnight p-3 text-xs text-ice"></p>
+
+      <button
+        type="submit"
+        class="w-full rounded-lg bg-cobalt py-3 text-xs font-bold uppercase tracking-[0.12em] text-white transition-all hover:bg-electric blue-glow-shadow"
+      >
+        Conferma Richiesta
+      </button>
+    </form>
+  </dialog>
+
+  <!-- VANILLA JAVASCRIPT -->
+  <script>
+    let currentMode = 'chat';
+    let currentBilling = 'monthly';
+
+    const SCENARIOS = {
+      balayage: {
+        userChat: 'Ciao! Vorrei prenotare un balayage + piega per la prossima settimana, magari giovedì pomeriggio.',
+        userVoice: '[Voce Cliente · 00:08] "Buongiorno, chiamavo per un balayage con piega la prossima settimana, se c’è posto giovedì pomeriggio."',
+        tools: ['controllo_calendario', 'calcolo_durata_servizio', 'invio_conferma_whatsapp'],
+        reply:
+          'Ho verificato l’agenda: per <strong>Balayage + Piega</strong> servono <strong>2 ore e 30 minuti</strong>. Giovedì prossimo c’è disponibilità alle <strong>14:30 con Giulia</strong> (€135). Vuoi che confermi lo slot e invii il riepilogo su WhatsApp?',
+        meta: 'Durata stimata: 150 min · Slot libero: Gio 14:30',
+      },
+      sposa: {
+        userChat: 'Devo spostare la prova trucco e acconciatura sposa di sabato al weekend successivo.',
+        userVoice: '[Voce Cliente · 00:11] "Salve, ho una prova trucco e acconciatura sposa questo sabato ma devo spostarla al weekend dopo."',
+        tools: ['controllo_calendario', 'passaggio_a_staff'],
+        reply:
+          'Ho registrato la richiesta per la <strong>prova trucco e acconciatura sposa</strong>. Trattandosi di un pacchetto bridal dedicato, ho attivato il passaggio alla makeup &amp; hair artist con il nuovo orario preferito.',
+        meta: 'Priorità: Alta · Passaggio a staff bridal completato',
+      },
+      patchtest: {
+        userChat: 'Quanto costa il colore completo e serve fare il patch test prima?',
+        userVoice: '[Voce Cliente · 00:07] "Vorrei sapere il prezzo del colore completo e se serve il patch test allergico."',
+        tools: ['controllo_calendario', 'invio_conferma_whatsapp'],
+        reply:
+          'Il <strong>colore completo</strong> parte da <strong>€65</strong>. Se è la tua prima volta in studio o non fai colore da oltre 6 mesi, è richiesto un <strong>patch test gratuito 48 ore prima</strong>. Posso inviarti su WhatsApp le regole di preparazione e fissare i 5 minuti per il test?',
+        meta: 'Listino verificato · Policy patch test: 48h prima',
+      },
+    };
+
+    const SECTORS_DATA = {
+      parrucchieri: {
+        badge: 'Parrucchieri',
+        title: 'Zero telefonate interrotte durante colore, tagli e pieghe',
+        desc: 'westyle.ai gestisce prenotazioni combinate (balayage, tonalizzante, taglio, piega), calcola i tempi tecnici sull’agenda di ogni stilista e invia le regole sul patch test.',
+        bullets: [
+          'Calcolo automatico della durata per servizi combinati',
+          'Indicazioni chiare su patch test allergico e preparazione capelli',
+          'Passaggio allo stilista per correzioni colore complesse',
+        ],
+        stat: '12+ ore risparmiate / settimana',
+      },
+      makeup: {
+        badge: 'Makeup Artist',
+        title: 'Prenotazioni e consulenze trucco senza perdere contatti',
+        desc: 'Risponde a richieste per trucco giorno, sera, shooting e lezioni individuali, verifica la disponibilità in studio e invia conferme o check-list pelle su WhatsApp.',
+        bullets: [
+          'Gestione automatica di appuntamenti in studio e a domicilio',
+          'Check-list preparazione pelle inviata prima della seduta',
+          'Spostamenti e cancellazioni nel rispetto delle policy',
+        ],
+        stat: '+36% conversione richieste chat',
+      },
+      bridal: {
+        badge: 'Bridal & Eventi',
+        title: 'Coordinamento sposa, damigelle e location senza attriti',
+        desc: 'Raccoglie data nozze, orario cerimonia, numero di invitate e foto di riferimento prima di passare il dossier all’artista per prove trucco e acconciature.',
+        bullets: [
+          'Raccolta strutturata di data, location e numero persone',
+          'Priorità alta per modifiche prove sposa e trasferte',
+          'Riepilogo completo pronto per il preventivo del team',
+        ],
+        stat: '100% richieste bridal tracciate',
+      },
+      barbershop: {
+        badge: 'Barber Shop',
+        title: 'Taglio, fade e barba prenotati in 30 secondi',
+        desc: 'Ideale per barber shop ad alto flusso: i clienti prenotano dal telefono o su WhatsApp con il barbiere preferito, riducendo attese e buchi in agenda.',
+        bullets: [
+          'Selezione rapida del barbiere e del servizio',
+          'Promemoria anti no-show e riprogrammazione istantanea',
+          'Attivo la sera e nei giorni di chiusura',
+        ],
+        stat: '-41% appuntamenti saltati',
+      },
+    };
+
+    const FAQS_DATA = [
+      {
+        q: 'I dati dei clienti e le trascrizioni sono conformi al GDPR?',
+        a: 'Sì. westyle.ai utilizza infrastruttura europea, cifratura e impostazioni di retention configurabili nel pieno rispetto del GDPR.',
+      },
+      {
+        q: 'Come funziona la sincronizzazione con Google Calendar e l’agenda del salone?',
+        a: 'Collega i calendari dei singoli hair & makeup artist così che ogni prenotazione, modifica o disdetta aggiorni gli slot disponibili in tempo reale.',
+      },
+      {
+        q: 'Cosa accade per correzioni colore complesse o preventivi sposa?',
+        a: 'L’assistente non stima alla cieca: raccoglie dettagli utili (storico colore, data evento, note) e attiva il passaggio allo staff con un riepilogo pronto.',
+      },
+      {
+        q: 'Quanto tempo richiede l’attivazione di westyle.ai?',
+        a: 'In genere 48 ore: carichiamo listino, durate dei servizi, regole di preparazione e colleghiamo WhatsApp o la deviazione di chiamata.',
+      },
+    ];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setSimulatorMode(mode) {
+      currentMode = mode;
+      const chatBtn = document.getElementById('mode-chat-btn');
+      const voiceBtn = document.getElementById('mode-voice-btn');
+      const subtitle = document.getElementById('sim-channel-subtitle');
+
+      if (mode === 'chat') {
+        chatBtn.className = 'rounded-md bg-cobalt px-3 py-1 text-white transition-colors';
+        voiceBtn.className = 'rounded-md px-3 py-1 text-mutedblue transition-colors hover:text-ice';
+        subtitle.textContent = 'Modalità: Chat WhatsApp live';
+      } else {
+        voiceBtn.className = 'rounded-md bg-cobalt px-3 py-1 text-white transition-colors';
+        chatBtn.className = 'rounded-md px-3 py-1 text-mutedblue transition-colors hover:text-ice';
+        subtitle.textContent = 'Modalità: Trascrizione chiamata vocale AI';
+      }
+    }
+
+    function appendUserMessage(text) {
+      const box = document.getElementById('sim-messages');
+      box.insertAdjacentHTML(
+        'beforeend',
+        `<div class="ml-auto max-w-[88%] rounded-xl bg-cobalt px-4 py-2.5 text-sm font-medium text-white shadow">${escapeHtml(text)}</div>`
+      );
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function appendAiMessage(scenario) {
+      const box = document.getElementById('sim-messages');
+      const pills = scenario.tools
+        .map(
+          (t) =>
+            `<span class="rounded border border-blueborderbright bg-abyss px-1.5 py-0.5 font-mono text-[10px] text-electric">${escapeHtml(t)}</span>`
+        )
+        .join('');
+
+      box.insertAdjacentHTML(
+        'beforeend',
+        `<div class="max-w-[94%] rounded-xl border border-blueborderbright bg-midnight px-4 py-3 text-sm leading-relaxed text-ice">
+          <div class="mb-2 flex flex-wrap items-center gap-1.5">
+            <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-mutedblue">Tool attivi</span>
+            ${pills}
+          </div>
+          <p>${scenario.reply}</p>
+          <p class="mt-2 border-t border-blueborder pt-2 font-mono text-[10px] text-mutedblue">${escapeHtml(scenario.meta)}</p>
+        </div>`
+      );
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function runSalonScenario(key) {
+      const s = SCENARIOS[key];
+      if (!s) return;
+      appendUserMessage(currentMode === 'voice' ? s.userVoice : s.userChat);
+      setTimeout(() => appendAiMessage(s), 200);
+    }
+
+    function focusSimulatorInput() {
+      document.getElementById('sim-input').focus();
+    }
+
+    document.getElementById('sim-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('sim-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      appendUserMessage(currentMode === 'voice' ? `[Voce Cliente] "${text}"` : text);
+      input.value = '';
+
+      const lower = text.toLowerCase();
+      let selected = SCENARIOS.balayage;
+      if (lower.includes('sposa') || lower.includes('trucco') || lower.includes('bridal') || lower.includes('spost')) {
+        selected = SCENARIOS.sposa;
+      } else if (lower.includes('prezz') || lower.includes('patch') || lower.includes('listino') || lower.includes('colore')) {
+        selected = SCENARIOS.patchtest;
+      }
+
+      setTimeout(() => appendAiMessage(selected), 220);
+    });
+
+    function renderSector(key) {
+      const d = SECTORS_DATA[key] || SECTORS_DATA.parrucchieri;
+      const bulletsHtml = d.bullets
+        .map(
+          (b) => `<li class="flex items-start gap-2.5 text-sm text-ice"><span class="mt-0.5 text-electric">✓</span><span>${escapeHtml(b)}</span></li>`
+        )
+        .join('');
+
+      document.getElementById('sector-panel').innerHTML = `
+        <div class="grid gap-8 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7">
+            <span class="inline-block rounded-full border border-blueborderbright bg-midnight px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-electric">
+              ${escapeHtml(d.badge)}
+            </span>
+            <h3 class="mt-4 text-2xl font-extrabold tracking-tight text-ice sm:text-3xl">${escapeHtml(d.title)}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-mutedblue sm:text-base">${escapeHtml(d.desc)}</p>
+            <ul class="mt-5 space-y-2.5">${bulletsHtml}</ul>
+          </div>
+          <div class="lg:col-span-5">
+            <div class="rounded-xl border border-blueborderbright bg-midnight p-6 text-center">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.15em] text-mutedblue">Impatto medio stimato</p>
+              <p class="mt-3 text-2xl font-extrabold text-electric sm:text-3xl">${escapeHtml(d.stat)}</p>
+              <button
+                type="button"
+                onclick="openDemoModal()"
+                class="mt-6 w-full rounded-lg bg-cobalt py-2.5 text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-electric"
+              >
+                Vedi questo flusso dal vivo
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('sector-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.sector-tab');
+      if (!btn) return;
+      document.querySelectorAll('.sector-tab').forEach((t) => {
+        t.className = 'sector-tab rounded-lg border border-blueborder bg-slatecard px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-mutedblue transition-colors hover:border-electric hover:text-ice';
+      });
+      btn.className = 'sector-tab rounded-lg bg-cobalt px-4 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white transition-all blue-glow-shadow';
+      renderSector(btn.dataset.sector);
+    });
+
+    function setBilling(mode) {
+      currentBilling = mode;
+      const mBtn = document.getElementById('bill-monthly-btn');
+      const aBtn = document.getElementById('bill-annual-btn');
+
+      if (mode === 'monthly') {
+        mBtn.className = 'rounded-lg bg-cobalt px-3.5 py-1.5 text-xs font-bold text-white transition-colors';
+        aBtn.className = 'rounded-lg px-3.5 py-1.5 text-xs font-semibold text-mutedblue transition-colors hover:text-ice';
+        document.getElementById('price-essenziale').textContent = '€79';
+        document.getElementById('price-studio').textContent = '€149';
+        document.getElementById('price-multisede').textContent = '€289';
+      } else {
+        aBtn.className = 'rounded-lg bg-cobalt px-3.5 py-1.5 text-xs font-bold text-white transition-colors';
+        mBtn.className = 'rounded-lg px-3.5 py-1.5 text-xs font-semibold text-mutedblue transition-colors hover:text-ice';
+        document.getElementById('price-essenziale').textContent = '€63';
+        document.getElementById('price-studio').textContent = '€119';
+        document.getElementById('price-multisede').textContent = '€231';
+      }
+    }
+
+    function renderFaq() {
+      document.getElementById('faq-container').innerHTML = FAQS_DATA.map(
+        (item, idx) => `
+        <div>
+          <button
+            type="button"
+            onclick="toggleFaq(${idx})"
+            class="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-semibold text-ice transition-colors hover:bg-midnight sm:text-base"
+          >
+            <span>${escapeHtml(item.q)}</span>
+            <span id="faq-icon-${idx}" class="text-lg font-light text-electric">${idx === 0 ? '−' : '+'}</span>
+          </button>
+          <div id="faq-body-${idx}" class="${idx === 0 ? '' : 'hidden'} border-t border-blueborder bg-abyss/60 px-6 py-4 text-sm leading-relaxed text-mutedblue">
+            ${escapeHtml(item.a)}
+          </div>
+        </div>
+      `
+      ).join('');
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById(`faq-body-${idx}`);
+      const icon = document.getElementById(`faq-icon-${idx}`);
+      const hidden = body.classList.toggle('hidden');
+      icon.textContent = hidden ? '+' : '−';
+    }
+
+    const demoDialog = document.getElementById('demo-dialog');
+    function openDemoModal() {
+      document.getElementById('demo-error').classList.add('hidden');
+      document.getElementById('demo-success').classList.add('hidden');
+      if (typeof demoDialog.showModal === 'function') {
+        demoDialog.showModal();
+      } else {
+        demoDialog.setAttribute('open', '');
+      }
+    }
+
+    function closeDemoModal() {
+      if (typeof demoDialog.close === 'function') {
+        demoDialog.close();
+      } else {
+        demoDialog.removeAttribute('open');
+      }
+    }
+
+    document.getElementById('demo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const salon = document.getElementById('demo-salon').value.trim();
+      const email = document.getElementById('demo-email').value.trim();
+      const err = document.getElementById('demo-error');
+      const ok = document.getElementById('demo-success');
+
+      err.classList.add('hidden');
+      ok.classList.add('hidden');
+
+      if (salon.length < 2) {
+        err.textContent = 'Inserisci il nome del tuo salone o studio.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        err.textContent = 'Inserisci un indirizzo email valido.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      ok.textContent = `Perfetto! Richiesta demo registrata per ${salon} (${email}). Ti contatteremo a breve.`;
+      ok.classList.remove('hidden');
+    });
+
+    // Initialize UI
+    renderSector('parrucchieri');
+    renderFaq();
+  </script>
+</body>
+</html>
+```
